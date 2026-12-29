@@ -6,14 +6,16 @@ Status (2026-12-29): etap planowania. Firmware nie został jeszcze zmieniony, ni
 - Płyta: BIGTREETECH Manta M8P V2.0 (STM32H723ZET6) zamiast płyty PAROL6 (STM32F446RE).
 - Sterowniki: 6x TMC5160T V1.0, SPI, R_SENSE 0.075 (jak w oryginale).
 - Zasilanie 24 V; nie używać osobnego wejścia HV.
-- Brak modułu CB1/CM4.
+- Moduł: Raspberry Pi CM4, 8 GB RAM, Wi-Fi, 32 GB eMMC (CM4108032), do kupienia.
 
 ## Decyzje otwarte
 - Firmware: port oryginalnego firmware PAROL6 (rekomendacja) albo Klipper.
-- Zakup: STLINK-V3MINIE (rekomendacja: SWD i port UART w jednym) albo CB1.
-  Do STLINK potrzebna przejściówka STDC14 (14 pin, 1,27 mm) na goldpiny 2,54 mm.
-  SWD: złącze J24 na M8P (1 3V3, 2 SWDIO, 3 GND, 4 SWCLK, 5 RESET). UART: PA9/PA10.
-  Do dwóch czujników indukcyjnych: diody 1N4148.
+
+## Zakupy
+- Decyzja (2026-12-29): CM4 (CM4108032) i radiator, zamiast CB1 i CM5.
+- STLINK-V3MINIE opcjonalnie, do debugowania przez SWD (J24 na M8P: 1 3V3, 2 SWDIO, 3 GND, 4 SWCLK, 5 RESET;
+  potrzebna przejściówka STDC14 1,27 mm na goldpiny 2,54 mm).
+- Do dwóch czujników indukcyjnych: diody 1N4148.
 
 Źródła: pinout i schemat z github.com/bigtreetech/Manta-M8P (V2.0/Hardware), `iodefs.h` i `motor_init.cpp` z repo PAROL6.
 
@@ -58,6 +60,5 @@ E-stop na MCU to zatrzymanie programowe. Odłączenie 24 V silników powoduje, �
 
 USB mikrokontrolera idzie przez hub tylko do modułu CB1/CM4. Gniazdo USB-C na płycie nie łączy się z MCU.
 
-- Bez CB1/CM4: USART1 (PA9/PA10, złącze TFT) + UART 3,3 V obsługujący 3 Mbaud (np. port VCP w STLINK-V3MINIE).
-- Z CB1/CM4: moduł jako host lub mostek do komputera.
-- Wgrywanie: ST-Link przez złącze SWD.
+- CM4 jako host lub mostek do komputera.
+- Wgrywanie: z CM4 po USB (tryb DFU, do sprawdzenia na sprzęcie) albo ST-Link przez złącze SWD.
