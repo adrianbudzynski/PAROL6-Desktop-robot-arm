@@ -9,7 +9,7 @@ Status (2026-12-29): etap planowania. Firmware nie został jeszcze napisany, nic
 - Moduł: Raspberry Pi CM4, 2 GB RAM, Lite, Wi-Fi (CM4102000), system na karcie microSD, do kupienia.
 
 ## Plan firmware
-Decyzja (2026-12-30): firmware piszemy od nowa w PlatformIO. Niczego jeszcze nie zaimplementowano.
+Decyzja (2026-12-30): firmware piszemy od nowa jako modułowy projekt PlatformIO dla Manta M8P V2 (nie port). Klipper odpada. Niczego jeszcze nie zaimplementowano.
 Oryginał (`PAROL6 control board main software`, też PlatformIO, STM32F446RE) służy jako punkt odniesienia.
 
 Proponowane etapy:
@@ -19,7 +19,7 @@ Proponowane etapy:
 4. Komunikacja z komputerem / CM4.
 5. Wejścia, wyjścia, CAN (chwytak).
 
-Do ustalenia przed etapem 4: czy zachować protokół oryginału (działa z obecnym oprogramowaniem PAROL6), czy zrobić własny.
+Założenie (propozycja, niepotwierdzone): zachowujemy protokół komunikacji i sekwencję homingu oryginału, żeby działało obecne oprogramowanie PAROL6.
 
 ## Zakupy
 - Decyzja (2026-12-29): CM4 2 GB Lite (CM4102000), karta microSD i radiator, zamiast CB1 i CM5.
