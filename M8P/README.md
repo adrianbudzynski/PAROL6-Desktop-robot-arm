@@ -6,13 +6,13 @@ Status (2026-12-29): etap planowania. Firmware nie został jeszcze zmieniony, ni
 - Płyta: BIGTREETECH Manta M8P V2.0 (STM32H723ZET6) zamiast płyty PAROL6 (STM32F446RE).
 - Sterowniki: 6x TMC5160T V1.0, SPI, R_SENSE 0.075 (jak w oryginale).
 - Zasilanie 24 V; nie używać osobnego wejścia HV.
-- Moduł: Raspberry Pi CM4, 2 GB RAM, Wi-Fi, 32 GB eMMC (CM4102032), do kupienia.
+- Moduł: Raspberry Pi CM4, 2 GB RAM, Lite, Wi-Fi (CM4102000), system na karcie microSD, do kupienia.
 
 ## Decyzje otwarte
 - Firmware: port oryginalnego firmware PAROL6 (rekomendacja) albo Klipper.
 
 ## Zakupy
-- Decyzja (2026-12-29): CM4 2 GB (CM4102032) i radiator, zamiast CB1 i CM5.
+- Decyzja (2026-12-29): CM4 2 GB Lite (CM4102000), karta microSD i radiator, zamiast CB1 i CM5.
 - STLINK-V3MINIE opcjonalnie, do debugowania przez SWD (J24 na M8P: 1 3V3, 2 SWDIO, 3 GND, 4 SWCLK, 5 RESET;
   potrzebna przejściówka STDC14 1,27 mm na goldpiny 2,54 mm).
 - Do dwóch czujników indukcyjnych: diody 1N4148.
