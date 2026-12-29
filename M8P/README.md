@@ -1,6 +1,6 @@
 # Migracja sterowania PAROL6 na BTT Manta M8P V2.0
 
-Status (2026-12-29): etap planowania. Firmware nie został jeszcze zmieniony, nic nie sprawdzono na sprzęcie.
+Status (2026-12-29): etap planowania. Firmware nie został jeszcze napisany, nic nie sprawdzono na sprzęcie.
 
 ## Sprzęt
 - Płyta: BIGTREETECH Manta M8P V2.0 (STM32H723ZET6) zamiast płyty PAROL6 (STM32F446RE).
@@ -8,8 +8,18 @@ Status (2026-12-29): etap planowania. Firmware nie został jeszcze zmieniony, ni
 - Zasilanie 24 V; nie używać osobnego wejścia HV.
 - Moduł: Raspberry Pi CM4, 2 GB RAM, Lite, Wi-Fi (CM4102000), system na karcie microSD, do kupienia.
 
-## Decyzje otwarte
-- Firmware: port oryginalnego firmware PAROL6 (rekomendacja) albo Klipper.
+## Plan firmware
+Decyzja (2026-12-30): firmware piszemy od nowa w PlatformIO. Niczego jeszcze nie zaimplementowano.
+Oryginał (`PAROL6 control board main software`, też PlatformIO, STM32F446RE) służy jako punkt odniesienia.
+
+Proponowane etapy:
+1. Projekt PlatformIO dla STM32H723ZE (sprawdzić obsługę płytki, ew. własna definicja), wgrywanie i diagnostyka.
+2. Sterowniki TMC5160 po SPI i ruch jednej osi.
+3. Sześć osi, krańcówki, homing, E-stop.
+4. Komunikacja z komputerem / CM4.
+5. Wejścia, wyjścia, CAN (chwytak).
+
+Do ustalenia przed etapem 4: czy zachować protokół oryginału (działa z obecnym oprogramowaniem PAROL6), czy zrobić własny.
 
 ## Zakupy
 - Decyzja (2026-12-29): CM4 2 GB Lite (CM4102000), karta microSD i radiator, zamiast CB1 i CM5.
